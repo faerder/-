@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饥荒新手教程 - 季节挑战</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #8B4513;
+            --secondary: #654321;
+            --accent: #CD853F;
+            --light: #DEB887;
+            --dark: #3D2B1F;
+            --text: #F5F5DC;
+            --danger: #8B0000;
+            --success: #556B2F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--primary);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        
+        /* 内容页面样式 */
+        .page-content {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+        
+        .page-intro {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .tip-box {
+            background-color: var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--light);
+        }
+        
+        .warning-box {
+            background-color: var(--danger);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #FFA500;
+        }
+        
+        /* 季节指南样式 */
+        .season-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .season-card {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .season-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .season-header {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--light);
+        }
+        
+        .spring { background-color: #4CAF50; }
+        .summer { background-color: #FF9800; }
+        .autumn { background-color: #795548; }
+        .winter { background-color: #2196F3; }
+        
+        .season-content {
+            padding: 20px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--primary);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .season-guide {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">DS</div>
+                    <h1>饥荒新手教程</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html">角色介绍</a></li>
+                        <li><a href="seasons.html" class="active">季节挑战</a></li>
+                        <li><a href="resources.html">资源管理</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 季节挑战页面内容 -->
+    <div class="container">
+        <div class="page-content">
+            <h2 class="section-title">季节挑战</h2>
+            
+            <div class="page-intro">
+                <p>饥荒世界中的季节变化会带来不同的挑战和机遇。了解每个季节的特点并做好充分准备是长期生存的关键。</p>
+            </div>
+            
+            <div class="season-guide">
+                <div class="season-card">
+                    <div class="season-header autumn">秋季</div>
+                    <div class="season-content">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="width:100%;height:150px;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/qiu.jpeg" alt="">
+                            </div>
+                        </div>
+                        <h4>特点</h4>
+                        <ul>
+                            <li>温和的天气条件</li>
+                            <li>资源丰富</li>
+                            <li>白天时间较长</li>
+                            <li>没有极端天气</li>
+                        </ul>
+                        
+                        <h4>准备工作</h4>
+                        <ul>
+                            <li>收集大量基础资源</li>
+                            <li>建立初步基地</li>
+                            <li>准备过冬物资</li>
+                            <li>种植农作物</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="season-card">
+                    <div class="season-header winter">冬季</div>
+                    <div class="season-content">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="width:100%;height:150px;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                    <img src="images/dong.jpg" alt="">
+                            </div>
+                        </div>
+                        <h4>特点</h4>
+                        <ul>
+                            <li>极低的温度</li>
+                            <li>食物资源减少</li>
+                            <li>出现企鹅和独眼巨鹿</li>
+                            <li>作物停止生长</li>
+                        </ul>
+                        
+                        <h4>准备工作</h4>
+                        <ul>
+                            <li>制作保暖衣物</li>
+                            <li>储备充足食物</li>
+                            <li>建立热源</li>
+                            <li>准备战斗装备</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="season-card">
+                    <div class="season-header spring">春季</div>
+                    <div class="season-content">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="width:100%;height:150px;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/chun.png" alt="">
+                            </div>
+                        </div>
+                        <h4>特点</h4>
+                        <ul>
+                            <li>频繁降雨</li>
+                            <li>青蛙雨</li>
+                            <li>植物生长加速</li>
+                            <li>蜜蜂变得敌对</li>
+                        </ul>
+                        
+                        <h4>准备工作</h4>
+                        <ul>
+                            <li>制作雨伞或雨衣</li>
+                            <li>准备避雷针</li>
+                            <li>利用植物快速生长</li>
+                            <li>建立防御设施</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="season-card">
+                    <div class="season-header summer">夏季</div>
+                    <div class="season-content">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="width:100%;height:150px;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/xia.jpeg" alt="">
+                            </div>
+                        </div>
+                        <h4>特点</h4>
+                        <ul>
+                            <li>极高的温度</li>
+                            <li>可能自燃</li>
+                            <li>出现龙蝇</li>
+                            <li>作物枯萎</li>
+                        </ul>
+                        
+                        <h4>准备工作</h4>
+                        <ul>
+                            <li>制作降温设备</li>
+                            <li>建立雪球发射器</li>
+                            <li>储备冰块</li>
+                            <li>准备灭火设备</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3>季节生存策略</h3>
+                
+                <div class="tip-box">
+                    <h4>冬季生存要点</h4>
+                    <p>冬季是最具挑战性的季节之一。确保你有：保暖石、冬帽、充足的燃料和食物。在基地附近建立多个热源，并考虑在地下洞穴度过最冷的时期。注意独眼巨鹿的出现，提前准备好战斗或逃跑计划。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>夏季生存要点</h4>
+                    <p>夏季的高温会导致物品自燃和中暑。制作雪球发射器防止基地燃烧，使用冰箱、冰块和冷火坑降温。考虑在洞穴中建立夏季基地，避免地表高温。准备好应对龙蝇的袭击。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>春季生存要点</h4>
+                    <p>春季的雨水会降低理智值并导致物品潮湿。制作雨伞、雨衣和眼球伞来保持干燥。青蛙雨是获取食物的好机会，但要小心被大量青蛙围攻。利用加速生长的植物快速获取资源。</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>重要提示</h4>
+                    <p>每个季节的BOSS都会在特定时间出现。确保你做好了战斗准备或逃跑计划！提前了解每个BOSS的出现条件和攻击模式，制定相应的应对策略。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>我们是一群饥荒游戏爱好者，致力于帮助新手玩家更好地享受这款精彩的生存游戏。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html">角色介绍</a></li>
+                        <li><a href="seasons.html">季节挑战</a></li>
+                        <li><a href="resources.html">资源管理</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱: contact@dstutorial.com</p>
+                    <p>QQ群: 饥荒新手交流群</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 饥荒新手教程 - 本网站仅供学习使用，与Klei Entertainment无关</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

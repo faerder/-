@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饥荒新手教程 - 角色介绍</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #8B4513;
+            --secondary: #654321;
+            --accent: #CD853F;
+            --light: #DEB887;
+            --dark: #3D2B1F;
+            --text: #F5F5DC;
+            --danger: #8B0000;
+            --success: #556B2F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--primary);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        
+        /* 内容页面样式 */
+        .page-content {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+        
+        .page-intro {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .tip-box {
+            background-color: var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--light);
+        }
+        
+        /* 角色网格样式 */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .character-card {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .character-img {
+            height: 200px;
+            overflow: hidden;
+            background-color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .character-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-info h4 {
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--primary);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">DS</div>
+                    <h1>饥荒新手教程</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html" class="active">角色介绍</a></li>
+                        <li><a href="seasons.html">季节挑战</a></li>
+                        <li><a href="resources.html">资源管理</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 角色介绍页面内容 -->
+    <div class="container">
+        <div class="page-content">
+            <h2 class="section-title">角色介绍</h2>
+            
+            <div class="page-intro">
+                <p>饥荒中有多个独特的角色可供选择，每个角色都有各自的优点、缺点和特殊能力。选择适合你游戏风格的角色是成功的关键。</p>
+            </div>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/wilson.jpg" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>威尔逊</h4>
+                        <p><strong>优点:</strong> 没有明显缺点，胡子可以提供冬季保暖</p>
+                        <p><strong>缺点:</strong> 没有特殊优势</p>
+                        <p><strong>特殊能力:</strong> 生长胡子，冬季提供保暖</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/willow.png" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>薇洛</h4>
+                        <p><strong>优点:</strong> 免疫火焰伤害，有专属打火机</p>
+                        <p><strong>缺点:</strong> 精神值较低时可能纵火</p>
+                        <p><strong>特殊能力:</strong> 伯尼熊玩具可以提供保护</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/wendy.jpeg" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>温蒂</h4>
+                        <p><strong>优点:</strong> 有姐姐阿比盖尔的灵魂帮助战斗</p>
+                        <p><strong>缺点:</strong> 攻击力较低</p>
+                        <p><strong>特殊能力:</strong> 可以召唤阿比盖尔协助战斗</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/wolfgang.png" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>沃尔夫冈</h4>
+                        <p><strong>优点:</strong> 饱食度高时攻击力和移动速度增加</p>
+                        <p><strong>缺点:</strong> 饱食度低时变得虚弱</p>
+                        <p><strong>特殊能力:</strong> 饱食度影响力量和速度</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/wx78.jpeg" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>WX-78</h4>
+                        <p><strong>优点:</strong> 可以通过齿轮升级属性</p>
+                        <p><strong>缺点:</strong> 雨水会对其造成伤害</p>
+                        <p><strong>特殊能力:</strong> 吃齿轮可以升级生命、饥饿和理智值</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                            <img src="images/wickerbottom.png" alt="">
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <h4>薇克伯顿</h4>
+                        <p><strong>优点:</strong> 开始时了解更多科技配方</p>
+                        <p><strong>缺点:</strong> 不能睡觉恢复理智</p>
+                        <p><strong>特殊能力:</strong> 可以制作特殊书籍施放魔法</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3>角色选择建议</h3>
+                <p>根据你的游戏风格选择合适的角色：</p>
+                <ul>
+                    <li><strong>新手玩家:</strong> 威尔逊是最平衡的选择，没有明显缺点</li>
+                    <li><strong>战斗型玩家:</strong> 沃尔夫冈在饱食度高时非常强大</li>
+                    <li><strong>探索型玩家:</strong> WX-78可以通过升级获得极高属性</li>
+                    <li><strong>魔法爱好者:</strong> 薇克伯顿可以制作和使用各种魔法书籍</li>
+                    <li><strong>喜欢辅助:</strong> 温蒂的阿比盖尔可以提供很好的战斗支持</li>
+                    <li><strong>火系玩家:</strong> 薇洛的火焰免疫和打火机很有特色</li>
+                </ul>
+                
+                <div class="tip-box">
+                    <h4>小贴士</h4>
+                    <p>如果你是第一次玩饥荒，建议选择威尔逊。他没有特殊机制需要管理，让你可以专注于学习游戏的基本机制。等熟悉游戏后，再尝试其他有特殊能力的角色。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>我们是一群饥荒游戏爱好者，致力于帮助新手玩家更好地享受这款精彩的生存游戏。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html">角色介绍</a></li>
+                        <li><a href="seasons.html">季节挑战</a></li>
+                        <li><a href="resources.html">资源管理</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱: contact@dstutorial.com</p>
+                    <p>QQ群: 饥荒新手交流群</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 饥荒新手教程 - 本网站仅供学习使用，与Klei Entertainment无关</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

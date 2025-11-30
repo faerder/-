@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饥荒新手教程 - 资源管理</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #8B4513;
+            --secondary: #654321;
+            --accent: #CD853F;
+            --light: #DEB887;
+            --dark: #3D2B1F;
+            --text: #F5F5DC;
+            --danger: #8B0000;
+            --success: #556B2F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--primary);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        
+        /* 卡片样式 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+            background-color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        /* 内容页面样式 */
+        .page-content {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+        
+        .page-intro {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .tip-box {
+            background-color: var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--light);
+        }
+        
+        .warning-box {
+            background-color: var(--danger);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #FFA500;
+        }
+        
+        .resource-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .resource-table th, .resource-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--accent);
+        }
+        
+        .resource-table th {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .resource-table tr:hover {
+            background-color: rgba(205, 133, 63, 0.1);
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--primary);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">DS</div>
+                    <h1>饥荒新手教程</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html">角色介绍</a></li>
+                        <li><a href="seasons.html">季节挑战</a></li>
+                        <li><a href="resources.html" class="active">资源管理</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 资源管理页面内容 -->
+    <div class="container">
+        <div class="page-content">
+            <h2 class="section-title">资源管理</h2>
+            
+            <div class="page-intro">
+                <p>有效的资源管理是饥荒中生存和繁荣的关键。学习如何高效收集、利用和再生资源，建立可持续发展的生存基地。</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>基础资源收集</h3>
+                <p>游戏初期，你需要专注于收集以下基础资源：</p>
+                
+                <div class="card-grid" style="margin-bottom: 30px;">
+                    <div class="card">
+                        <div class="card-img">
+                            <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/grass.png" alt="">
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>草</h4>
+                            <p>采集草丛获得，用于制作绳子、陷阱和床</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/twigs.png" alt="">
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>树枝</h4>
+                            <p>采集树枝丛获得，用于制作工具和火把</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <div style="width:100%;height:100%;background:#7a5c3c;display:flex;align-items:center;justify-content:center;color:var(--light);">
+                                <img src="images/flint.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>燧石</h4>
+                            <p>开采岩石或地面采集获得，用于制作工具和武器</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <table class="resource-table">
+                    <thead>
+                        <tr>
+                            <th>资源</th>
+                            <th>获取方式</th>
+                            <th>主要用途</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>草</td>
+                            <td>采集草丛</td>
+                            <td>制作绳子、陷阱和床</td>
+                        </tr>
+                        <tr>
+                            <td>树枝</td>
+                            <td>采集树枝丛</td>
+                            <td>制作工具和火把</td>
+                        </tr>
+                        <tr>
+                            <td>燧石</td>
+                            <td>开采岩石或地面采集</td>
+                            <td>制作工具和武器</td>
+                        </tr>
+                        <tr>
+                            <td>木材</td>
+                            <td>砍树</td>
+                            <td>制作结构和燃料</td>
+                        </tr>
+                        <tr>
+                            <td>石头</td>
+                            <td>开采岩石</td>
+                            <td>制作结构和工具</td>
+                        </tr>
+                        <tr>
+                            <td>黄金</td>
+                            <td>开采带金块的岩石或猪王交易</td>
+                            <td>制作科学机器和高级物品</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="content-section">
+                <h3>可再生资源策略</h3>
+                <p>为了长期生存，你需要建立可再生资源系统：</p>
+                
+                <div class="tip-box">
+                    <h4>种植资源</h4>
+                    <p>使用铲子挖掘浆果丛、草丛和树枝丛，然后将它们移植到基地附近。记得施肥帮助它们生长。建立农场种植农作物，确保食物来源稳定。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>树木农场</h4>
+                    <p>种植松果可以创建树木农场。使用猪人或海狸帮助砍树，可以高效获取木材。注意保留一些树木用于再生，避免过度砍伐导致资源枯竭。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>动物资源</h4>
+                    <p>建立蜘蛛巢、兔笼和鸟笼可以提供稳定的怪物肉、兔毛和羽毛资源。养殖牛和猪可以获得大肉和猪皮，这些都是重要的生存资源。</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3>高级资源管理</h3>
+                
+                <div class="warning-box">
+                    <h4>稀缺资源</h4>
+                    <p>某些资源如齿轮、活木和铥矿非常稀缺，使用时需要谨慎规划。齿轮可以通过击败发条生物获得，活木来自完全正常的树，铥矿则在地下遗迹中。这些资源通常用于制作高级物品和结构。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>资源优先级</h4>
+                    <p>在资源有限的情况下，优先制作对生存至关重要的物品：保暖衣物、武器、工具和光源。装饰性物品可以等到生存稳定后再考虑。建立资源储备，应对突发事件和季节变化。</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>资源循环利用</h4>
+                    <p>学会循环利用资源。例如，使用腐烂食物作为肥料，将不需要的物品喂给猪王换取黄金，利用炼金引擎将低级资源转化为高级资源。建立高效的资源循环系统可以大大延长生存时间。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>我们是一群饥荒游戏爱好者，致力于帮助新手玩家更好地享受这款精彩的生存游戏。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="basics.html">生存基础</a></li>
+                        <li><a href="characters.html">角色介绍</a></li>
+                        <li><a href="seasons.html">季节挑战</a></li>
+                        <li><a href="resources.html">资源管理</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱: contact@dstutorial.com</p>
+                    <p>QQ群: 饥荒新手交流群</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 饥荒新手教程 - 本网站仅供学习使用，与Klei Entertainment无关</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
